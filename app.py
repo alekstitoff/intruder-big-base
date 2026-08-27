@@ -2,7 +2,6 @@ from flask import Flask, render_template
 import folium
 
 app = Flask(__name__)
-
 @app.route('/')
 def home():
     return '''
@@ -16,6 +15,8 @@ def home():
             a { color: #ff9900; text-decoration: none; font-size: 20px; display: inline-block; margin: 10px; }
             a:hover { color: #ffcc00; }
             .container { max-width: 600px; margin: 0 auto; background: #2a2a2a; padding: 30px; border-radius: 15px; }
+            .button { display: inline-block; padding: 12px 24px; background: #ff9900; color: #1a1a1a; border-radius: 8px; font-weight: bold; }
+            .button:hover { background: #ffcc00; color: #000; }
         </style>
     </head>
     <body>
@@ -24,8 +25,10 @@ def home():
             <p>База знаний сообщества <strong>ПРО100ТИТОВ</strong></p>
             <p>Здесь ты найдёшь информацию по ремонту, обслуживанию, а также карту участников.</p>
             <br>
-            <a href="/map">🗺️ Карта участников</a>
+            <a href="/yandex-map" class="button">🗺️ Карта участников (Яндекс)</a>
+            <a href="/map">🗺️ Карта (Folium)</a>
             <a href="/about">📖 О проекте</a>
+	    <a href="/3d-shop" class="button">🛒 Магазин 3D деталей</a>
         </div>
     </body>
     </html>
@@ -52,6 +55,13 @@ def about():
     <p>Цель: собрать всю информацию по мотоциклу в одном месте и объединить сообщество.</p>
     <a href="/">⬅️ Назад</a>
     '''
+@app.route('/yandex-map')
+def yandex_map():
+    return render_template('yandex_map.html')
+
+@app.route('/3d-shop')
+def three_d_shop():
+    return render_template('3d_shop.html')
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
