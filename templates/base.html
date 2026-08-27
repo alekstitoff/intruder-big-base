@@ -1,0 +1,77 @@
+<!-- ============================================
+     🧱 БАЗОВЫЙ ШАБЛОН (base.html)
+     ============================================
+     Используется всеми страницами сайта.
+     Содержит общую структуру, стили и футер с версией.
+     ============================================ -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Intruder VL1500{% endblock %}</title>
+    <style>
+        /* --- ОСНОВНЫЕ СТИЛИ ДЛЯ ВСЕГО САЙТА --- */
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+        /* --- СТИЛИ ДЛЯ КНОПОК --- */
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #ff9900;
+            color: #1a1a1a;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 10px;
+        }
+        .button:hover {
+            background: #ffcc00;
+            color: #000;
+        }
+        /* --- ФУТЕР С ВЕРСИЕЙ --- */
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            padding: 20px;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+            background: #1a1a1a;
+        }
+        .footer span {
+            margin: 0 10px;
+        }
+        .version {
+            color: #ff9900;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Основное содержимое страницы -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <!-- Подвал с версией и информацией о проекте -->
+    <div class="footer">
+        <span>🏍️ {{ app_name }}</span>
+        <span class="version">v{{ app_version }}</span>
+        <span>📅 {{ app_build_date }}</span>
+        <span>| © ПРО100ТИТОВ</span>
+    </div>
+</body>
+</html>

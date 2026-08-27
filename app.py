@@ -16,6 +16,20 @@ from flask import Flask, render_template, request, session, redirect, url_for
 import folium
 
 # ============================================
+# 📂 ПОДКЛЮЧЕНИЕ КОНФИГУРАЦИИ
+# ============================================
+# Все настройки вынесены в отдельный файл config.py,
+# чтобы код был чистым и понятным.
+# ============================================
+from config import Config, APP_VERSION, APP_BUILD_DATE, APP_NAME
+
+# ============================================
+# ⚙️ ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
+# ============================================
+app = Flask(__name__)
+app.config.from_object(Config)
+
+# ============================================
 # ⚙️ НАСТРОЙКА ПРИЛОЖЕНИЯ
 # ============================================
 
@@ -26,6 +40,21 @@ app.secret_key = 'supersecretkey_2026'  # Ключ для шифрования �
 COMMUNITY_PASSWORD = "intruder2026"
 
 # ============================================
+# 🌐 КОНТЕКСТНЫЙ ПРОЦЕССОР (ДЛЯ ВСЕХ ШАБЛОНОВ)
+# ============================================
+# Добавляет переменные app_name, app_version, app_build_date
+# во все шаблоны автоматически.
+# ============================================
+
+@app.context_processor
+def inject_version():
+    return {
+        'app_name': APP_NAME,
+        'app_version': APP_VERSION,
+        'app_build_date': APP_BUILD_DATE
+    }
+
+# ============================================
 # 🏠 ГЛАВНАЯ СТРАНИЦА
 # ============================================
 # Отображается при переходе на сайт.
@@ -34,37 +63,7 @@ COMMUNITY_PASSWORD = "intruder2026"
 
 @app.route('/')
 def home():
-    return '''
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>🏍️ Intruder VL1500 — База знаний</title>
-        <style>
-            /* Стили для тёмной темы и оранжевых акцентов */
-            body { font-family: Arial, sans-serif; background: #1a1a1a; color: #fff; text-align: center; padding: 50px; }
-            a { color: #ff9900; text-decoration: none; font-size: 20px; display: inline-block; margin: 10px; }
-            a:hover { color: #ffcc00; }
-            .container { max-width: 600px; margin: 0 auto; background: #2a2a2a; padding: 30px; border-radius: 15px; }
-            .button { display: inline-block; padding: 12px 24px; background: #ff9900; color: #1a1a1a; border-radius: 8px; font-weight: bold; }
-            .button:hover { background: #ffcc00; color: #000; }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <h1>🏍️ Suzuki Intruder VL1500</h1>
-            <p>База знаний сообщества <strong>ПРО100ТИТОВ</strong></p>
-            <p>Здесь ты найдёшь информацию по ремонту, обслуживанию, а также карту участников.</p>
-            <br>
-            <a href="/yandex-map" class="button">🗺️ Карта (Яндекс)</a>
-	    <a href="/map" class="button">🗺️ Карта участников (с паролем)</a>
-	    <a href="/add-me" class="button">➕ Добавить себя на карту</a>
-	    <a href="/about" class="button">📖 О проекте</a>
-	    <a href="/3d-shop" class="button">🛒 Магазин 3D деталей</a>
-        </div>
-    </body>
-    </html>
-    '''
+    return render_template('home.html')
 
 # ============================================
 # 🔐 АВТОРИЗАЦИЯ (ВХОД И ВЫХОД)
