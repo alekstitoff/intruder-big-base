@@ -57,10 +57,10 @@ def home():
             <p>Здесь ты найдёшь информацию по ремонту, обслуживанию, а также карту участников.</p>
             <br>
             <a href="/yandex-map" class="button">🗺️ Карта (Яндекс)</a>
-            <a href="/map" class="button">🗺️ Карта участников (с паролем)</a>
-            <a href="/add-me" class="button">➕ Добавить себя на карту</a>
-            <a href="/about">📖 О проекте</a>
-            <a href="/3d-shop" class="button">🛒 Магазин 3D деталей</a>
+	    <a href="/map" class="button">🗺️ Карта участников (с паролем)</a>
+	    <a href="/add-me" class="button">➕ Добавить себя на карту</a>
+	    <a href="/about" class="button">📖 О проекте</a>
+	    <a href="/3d-shop" class="button">🛒 Магазин 3D деталей</a>
         </div>
     </body>
     </html>
@@ -123,18 +123,80 @@ def add_me():
     return render_template('add_me.html')
 
 # ============================================
-# 🗺️ ЗАЩИЩЁННАЯ КАРТА УЧАСТНИКОВ
+# 🗺️ ЗАЩИЩЁННАЯ КАРТА УЧАСТНИКОВ С НАВИГАЦИЕЙ
 # ============================================
 # Доступна только после ввода пароля.
 # Показывает карту с метками всех участников (имя, город, телефон).
+# Кнопки навигации вставляются ПОВЕРХ карты с помощью CSS.
 # ============================================
 
 @app.route('/map')
 def map_view():
+    # Проверяем, авторизован ли пользователь
     if not session.get('logged_in'):
-        return redirect(url_for('login'))  # Если не авторизован — перенаправляем на вход
+        return redirect(url_for('login'))
+    
+    # Читаем содержимое карты из файла
     with open('templates/map.html', 'r') as f:
-        return f.read()
+        map_content = f.read()
+    
+    # Создаём блок с кнопками (стилизованный под дизайн сайта)
+    nav_buttons = '''
+    <div style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; 
+                background: #2a2a2a; padding: 12px 20px; border-radius: 15px; 
+                box-shadow: 0 4px 15px rgba(0,0,0,0.8); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+        
+        <a href="/search" style="display: inline-block; padding: 10px 20px; background: #ff9900; color: #1a1a1a; 
+                                  border-radius: 8px; font-weight: bold; text-decoration: none; white-space: nowrap;">
+            🔍 Поиск по городам
+        </a>
+        
+        <a href="/" style="display: inline-block; padding: 10px 20px; background: #555; color: #fff; 
+                           border-radius: 8px; font-weight: bold; text-decoration: none; white-space: nowrap;">
+            ⬅️ На главную
+        </a>
+        
+        <a href="/logout" style="display: inline-block; padding: 10px 20px; background: #cc3333; color: #fff; 
+                                 border-radius: 8px; font-weight: bold; text-decoration: none; white-space: nowrap;">
+            🚪 Выйти
+        </a>
+    </div>
+    '''
+    
+    # Вставляем кнопки ПЕРЕД закрывающим тегом </body>
+    # Используем более надёжный метод: добавляем DIV с кнопками прямо перед </body>
+    map_with_buttons = map_content.replace('</body>', nav_buttons + '</body>')
+    
+    # Отдаём карту с кнопками пользователю
+    return map_with_buttons
+
+# ============================================
+# 🔍 ПОИСК УЧАСТНИКОВ ПО ГОРОДУ
+# ============================================
+# Пользователь вводит город — получает список участников из этого города.
+# Данные читаются из participants.csv.
+# Доступен только авторизованным пользователям.
+# ============================================
+
+@app.route('/search', methods=['GET', 'POST'])
+def search():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+    
+    results = None
+    if request.method == 'POST':
+        city = request.form.get('city').strip().lower()
+        
+        participants = []
+        if os.path.exists('participants.csv'):
+            with open('participants.csv', 'r', encoding='utf-8') as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    participants.append(row)
+        
+        results = [p for p in participants if p['city'].strip().lower() == city]
+    
+    return render_template('search.html', results=results)
 
 # ============================================
 # 🗺️ ГЕНЕРАЦИЯ КАРТЫ (ФОЛИУМ)
@@ -189,7 +251,7 @@ def generate_map():
     m.save('templates/map.html')  # Сохраняем карту в папку templates
 
 # ============================================
-# 🌐 ПУБЛИЧНЫЕ СТРАНИЦЫ (ЯНДЕКС-КАРТА, О ПРОЕКТЕ, 3D-МАГАЗИН)
+# 🌐 ПУБЛИЧНЫЕ СТРАНИЦЫ
 # ============================================
 # Доступны без пароля (для всех посетителей).
 # ============================================
