@@ -126,48 +126,56 @@ def add_me():
 # ============================================
 # Доступна только после ввода пароля.
 # Показывает карту с метками всех участников (имя, город, телефон).
-# Кнопки навигации вставляются ПОВЕРХ карты с помощью CSS.
+# Кнопки навигации и футер с версией вставляются поверх карты.
 # ============================================
 
 @app.route('/map')
 def map_view():
-    # Проверяем, авторизован ли пользователь
     if not session.get('logged_in'):
         return redirect(url_for('login'))
-    
-    # Читаем содержимое карты из файла
+
     with open('templates/map.html', 'r') as f:
         map_content = f.read()
-    
-    # Создаём блок с кнопками (стилизованный под дизайн сайта)
-    nav_buttons = '''
-    <div style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; 
-                background: #2a2a2a; padding: 12px 20px; border-radius: 15px; 
-                box-shadow: 0 4px 15px rgba(0,0,0,0.8); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+
+    from config import APP_NAME, APP_VERSION, APP_BUILD_DATE
+
+    # Единая плавающая панель внизу с кнопками и футером
+    bottom_panel = f'''
+    <div style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; 
+                background: #1a1a1a; border-top: 2px solid #ff9900;
+                padding: 10px 15px;
+                display: flex; flex-direction: column; align-items: center; gap: 8px;">
         
-        <a href="/search" style="display: inline-block; padding: 10px 20px; background: #ff9900; color: #1a1a1a; 
-                                  border-radius: 8px; font-weight: bold; text-decoration: none; white-space: nowrap;">
-            🔍 Поиск по городам
-        </a>
+        <!-- Кнопки навигации -->
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <a href="/search" style="display: inline-block; padding: 8px 16px; background: #ff9900; color: #1a1a1a; border-radius: 8px; font-weight: bold; text-decoration: none;">
+                🔍 Поиск по городам
+            </a>
+            <a href="/" style="display: inline-block; padding: 8px 16px; background: #555; color: #fff; border-radius: 8px; font-weight: bold; text-decoration: none;">
+                ⬅️ На главную
+            </a>
+            <a href="/logout" style="display: inline-block; padding: 8px 16px; background: #cc3333; color: #fff; border-radius: 8px; font-weight: bold; text-decoration: none;">
+                🚪 Выйти
+            </a>
+        </div>
         
-        <a href="/" style="display: inline-block; padding: 10px 20px; background: #555; color: #fff; 
-                           border-radius: 8px; font-weight: bold; text-decoration: none; white-space: nowrap;">
-            ⬅️ На главную
-        </a>
-        
-        <a href="/logout" style="display: inline-block; padding: 10px 20px; background: #cc3333; color: #fff; 
-                                 border-radius: 8px; font-weight: bold; text-decoration: none; white-space: nowrap;">
-            🚪 Выйти
-        </a>
+        <!-- Футер с версией -->
+        <div style="text-align: center; color: #666; font-size: 11px; border-top: 1px solid #333; padding-top: 6px; width: 100%;">
+            <span>🏍️ {APP_NAME}</span>
+            <span style="color: #ff9900; font-weight: bold;">v{APP_VERSION}</span>
+            <span>📅 {APP_BUILD_DATE}</span>
+            <span>| © ПРО100ТИТОВ</span>
+        </div>
     </div>
     '''
-    
-    # Вставляем кнопки ПЕРЕД закрывающим тегом </body>
-    # Используем более надёжный метод: добавляем DIV с кнопками прямо перед </body>
-    map_with_buttons = map_content.replace('</body>', nav_buttons + '</body>')
-    
-    # Отдаём карту с кнопками пользователю
-    return map_with_buttons
+
+    # Вставляем панель в карту перед </html>
+    map_with_footer = map_content.replace('</html>', bottom_panel + '</html>')
+
+    with open('templates/map_with_footer.html', 'w') as f:
+        f.write(map_with_footer)
+
+    return map_with_footer
 
 # ============================================
 # 🔍 ПОИСК УЧАСТНИКОВ ПО ГОРОДУ
@@ -261,13 +269,7 @@ def yandex_map():
 
 @app.route('/about')
 def about():
-    return '''
-    <h1>📖 О проекте</h1>
-    <p>Этот проект создан для владельцев Suzuki Intruder VL1500.</p>
-    <p>Автор: Александр (ПРО100ТИТОВ)</p>
-    <p>Цель: собрать всю информацию по мотоциклу в одном месте и объединить сообщество.</p>
-    <a href="/">⬅️ Назад</a>
-    '''
+    return render_template('about.html')
 
 @app.route('/3d-shop')
 def three_d_shop():

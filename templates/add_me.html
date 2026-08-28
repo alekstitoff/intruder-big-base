@@ -1,5 +1,5 @@
 <!-- ============================================
-     📝 СТРАНИЦА ДОБАВЛЕНИЯ УЧАСТНИКА
+     📝 СТРАНИЦА ДОБАВЛЕНИЯ УЧАСТНИКА (add_me.html)
      ============================================
      Назначение: позволяет участнику добавить себя на карту.
      Поля: имя, город, телефон.
@@ -7,99 +7,44 @@
      После отправки — карта обновляется автоматически.
      ============================================ -->
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>➕ Добавить себя на карту</title>
-    <style>
-        /* --- ТЁМНАЯ ТЕМА С ОРАНЖЕВЫМИ АКЦЕНТАМИ --- */
-        body {
-            font-family: Arial, sans-serif;
-            background: #1a1a1a;
-            color: #fff;
-            text-align: center;
-            padding: 50px;
-        }
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
-            background: #2a2a2a;
-            padding: 30px;
-            border-radius: 15px;
-        }
-        h1 {
-            color: #ff9900;
-        }
-        input, textarea {
-            width: 90%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 8px;
-            border: none;
-        }
-        button {
-            padding: 12px 30px;
-            background: #ff9900;
-            color: #1a1a1a;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #ffcc00;
-        }
-        .error {
-            color: #ff6666; /* Красный — ошибка */
-        }
-        .success {
-            color: #66ff66; /* Зелёный — успех */
-        }
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #888;
-            text-decoration: none;
-        }
-        .back-link:hover {
-            color: #ff9900;
-        }
-        .captcha-hint {
-            color: #ccc;
-            font-size: 14px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
+{% extends "base.html" %}
+
+{% block title %}➕ Добавить себя на карту{% endblock %}
+
+{% block content %}
+    <div style="text-align: center; padding: 50px; max-width: 500px; margin: 0 auto;">
         <h1>➕ Добавить себя на карту</h1>
         <p>Заполни форму, чтобы появиться на карте сообщества.</p>
         
-        <!-- Вывод сообщения об успехе или ошибке -->
         {% if success %}
-            <p class="success">✅ {{ success }}</p>
+            <p style="color: #66ff66;">✅ {{ success }}</p>
         {% endif %}
         
         {% if error %}
-            <p class="error">❌ {{ error }}</p>
+            <p style="color: #ff6666;">❌ {{ error }}</p>
         {% endif %}
         
-        <!-- Форма отправляет данные на сервер -->
         <form method="post" action="/add-me">
-            <input type="text" name="name" placeholder="Твоё имя (или ник)" required>
-            <input type="text" name="city" placeholder="Город" required>
-            <input type="text" name="phone" placeholder="Телефон (только для участников)" required>
+            <input type="text" name="name" placeholder="Твоё имя (или ник)" required
+                   style="width: 90%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none;">
+            <br>
+            <input type="text" name="city" placeholder="Город" required
+                   style="width: 90%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none;">
+            <br>
+            <input type="text" name="phone" placeholder="Телефон (только для участников)" required
+                   style="width: 90%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none;">
+            <br>
             
-            <!-- Простая капча против ботов -->
-            <p class="captcha-hint">Сколько будет 2 + 3?</p>
-            <input type="text" name="captcha" placeholder="Введи ответ" required>
-            
+            <!-- Капча -->
+            <p style="color: #ccc; font-size: 14px;">Сколько будет 2 + 3?</p>
+            <input type="text" name="captcha" placeholder="Введи ответ" required
+                   style="width: 90%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none;">
             <br><br>
-            <button type="submit">Добавить меня</button>
+            
+            <button type="submit" class="button">Добавить меня</button>
         </form>
         
-        <a href="/" class="back-link">⬅️ На главную</a>
+        <br>
+        <a href="/" style="color: #888; text-decoration: none;">⬅️ На главную</a>
     </div>
-</body>
-</html>
+{% endblock %}

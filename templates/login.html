@@ -1,89 +1,31 @@
 <!-- ============================================
-     🔐 СТРАНИЦА ВХОДА ПО ПАРОЛЮ
+     🔐 СТРАНИЦА ВХОДА ПО ПАРОЛЮ (login.html)
      ============================================
      Назначение: защита карты участников от посторонних.
      Доступ к карте получают только те, кто знает пароль.
      ============================================ -->
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>🔒 Вход на карту</title>
-    <style>
-        /* --- ТЁМНАЯ ТЕМА С ОРАНЖЕВЫМИ АКЦЕНТАМИ --- */
-        body {
-            font-family: Arial, sans-serif;
-            background: #1a1a1a;
-            color: #fff;
-            text-align: center;
-            padding: 50px;
-        }
-        .container {
-            max-width: 400px;
-            margin: 0 auto;
-            background: #2a2a2a;
-            padding: 30px;
-            border-radius: 15px;
-        }
-        h1 {
-            color: #ff9900; /* Оранжевый заголовок */
-        }
-        input[type="password"] {
-            padding: 12px;
-            width: 80%;
-            margin: 15px 0;
-            border-radius: 8px;
-            border: none;
-            font-size: 16px;
-        }
-        button {
-            padding: 12px 30px;
-            background: #ff9900;
-            color: #1a1a1a;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #ffcc00; /* Подсветка при наведении */
-        }
-        .error {
-            color: #ff6666; /* Красный цвет для ошибок */
-            margin-top: 10px;
-        }
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #888;
-            text-decoration: none;
-        }
-        .back-link:hover {
-            color: #ff9900;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
+{% extends "base.html" %}
+
+{% block title %}🔒 Вход на карту{% endblock %}
+
+{% block content %}
+    <div style="text-align: center; padding: 50px; max-width: 400px; margin: 0 auto;">
         <h1>🔒 Доступ к карте</h1>
         <p>Введите пароль сообщества, чтобы увидеть карту участников.</p>
         
-        <!-- Форма отправляет пароль на сервер -->
         <form method="post" action="/login">
-            <input type="password" name="password" placeholder="Пароль" required>
-            <br>
-            <button type="submit">Войти</button>
+            <input type="password" name="password" placeholder="Пароль" required
+                   style="padding: 10px; width: 80%; border-radius: 8px; border: none; font-size: 16px;">
+            <br><br>
+            <button type="submit" class="button">Войти</button>
         </form>
         
-        <!-- Если введён неверный пароль — показываем ошибку -->
         {% if error %}
-            <p class="error">{{ error }}</p>
+            <p style="color: #ff6666; margin-top: 10px;">❌ {{ error }}</p>
         {% endif %}
         
         <br>
-        <a href="/" class="back-link">⬅️ На главную</a>
+        <a href="/" style="color: #888; text-decoration: none;">⬅️ На главную</a>
     </div>
-</body>
-</html>
+{% endblock %}

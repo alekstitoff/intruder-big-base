@@ -1,70 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>3D Модель — Suzuki Intruder VL1500</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #1a1a1a;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #2a2a2a;
-            padding: 20px;
-            border-radius: 15px;
-        }
-        h1 {
-            color: #ff9900;
-        }
-        p {
-            color: #ccc;
-            font-size: 16px;
-        }
-        .model-wrapper {
-            display: flex;
-            justify-content: center;
-            margin: 20px 0;
-        }
-        .model-wrapper iframe {
-            width: 100%;
-            max-width: 850px;
-            height: 480px;
-            border-radius: 10px;
-            border: 2px solid #ff9900;
-        }
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 24px;
-            background: #ff9900;
-            color: #1a1a1a;
-            border-radius: 8px;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .back-link:hover {
-            background: #ffcc00;
-            color: #000;
-        }
-        .info {
-            margin: 15px 0;
-            font-size: 14px;
-            color: #888;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>🏍️ 3D Модель Suzuki Intruder VL1500</h1>
-        <p>Вращай, приближай и рассматривай мотоцикл со всех сторон</p>
+<!-- ============================================
+     🛒 СТРАНИЦА 3D МАГАЗИНА (3d_shop.html)
+     ============================================
+     Назначение: показывает 3D-модель мотоцикла Suzuki Intruder VL1500.
+     Модель встраивается с платформы Sketchfab.
+     ============================================ -->
+
+{% extends "base.html" %}
+
+{% block title %}🛒 3D Магазин деталей — Suzuki Intruder VL1500{% endblock %}
+
+{% block content %}
+    <div style="text-align: center; padding: 20px;">
+        <h1>🛒 Магазин 3D деталей</h1>
+        <p>Вращай и приближай модель, чтобы рассмотреть детали мотоцикла.</p>
         
-        <div class="model-wrapper">
-            <!-- Вставка с Sketchfab -->
+        <div style="display: flex; justify-content: center; margin: 20px 0;">
             <div class="sketchfab-embed-wrapper">
                 <iframe 
                     title="Suzuki_1500_Intruder_LC" 
@@ -77,13 +27,13 @@
                     execution-while-out-of-viewport 
                     execution-while-not-rendered 
                     web-share 
-                    src="https://sketchfab.com/models/849922ee7c4c409687b4eea39e7e6a0d/embed">
+                    src="https://sketchfab.com/models/849922ee7c4c409687b4eea39e7e6a0d/embed"
+                    style="width: 100%; max-width: 800px; height: 500px; border-radius: 10px; border: 2px solid #ff9900;">
                 </iframe>
             </div>
         </div>
         
-        <p class="info">🔄 Вращай мышкой, чтобы осмотреть мотоцикл</p>
-        <a href="/" class="back-link">⬅️ На главную</a>
+        <p style="color: #888;">🔄 Вращай мышкой, чтобы осмотреть мотоцикл</p>
+        <a href="/" class="button">⬅️ На главную</a>
     </div>
-</body>
-</html>
+{% endblock %}
